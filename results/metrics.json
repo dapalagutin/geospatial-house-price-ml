@@ -1,0 +1,182 @@
+{
+  "data": {
+    "file": "houses_train.csv",
+    "sha256": "78fa0e3c89d7436f3246c5ac2ddb2e6438fe8ef1a7000ec12c504bdfbc54bb17",
+    "rows": 15626,
+    "distinct_properties": 15449,
+    "date_min": "2015-05-02",
+    "date_max": "2016-05-27"
+  },
+  "split": {
+    "tune_train": {
+      "rows": 9217,
+      "start": "2015-05-02",
+      "end": "2015-11-23",
+      "unique_ids": 9202
+    },
+    "validation": {
+      "rows": 3083,
+      "start": "2015-11-24",
+      "end": "2016-03-08",
+      "unique_ids": 3082
+    },
+    "development": {
+      "rows": 12369,
+      "start": "2015-05-02",
+      "end": "2016-03-08",
+      "unique_ids": 12284
+    },
+    "holdout": {
+      "rows": 3165,
+      "start": "2016-03-09",
+      "end": "2016-05-27",
+      "unique_ids": 3165
+    },
+    "purged_for_holdout_property_overlap": 92,
+    "purged_for_validation_property_overlap": 69,
+    "development_holdout_shared_ids": 0,
+    "tune_validation_shared_ids": 0
+  },
+  "geo_feature_coverage": {
+    "training_oof_complete_rows": 12312,
+    "holdout_complete_rows": 3165
+  },
+  "validation_trials": [
+    {
+      "params": {
+        "depth": 6,
+        "iterations": 650,
+        "learning_rate": 0.06,
+        "l2_leaf_reg": 5
+      },
+      "validation_mape_pct": 12.296201565681445
+    },
+    {
+      "params": {
+        "depth": 5,
+        "iterations": 950,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 5
+      },
+      "validation_mape_pct": 12.381431374826983
+    },
+    {
+      "params": {
+        "depth": 7,
+        "iterations": 950,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 5
+      },
+      "validation_mape_pct": 12.32776601402721
+    },
+    {
+      "params": {
+        "depth": 8,
+        "iterations": 950,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 7
+      },
+      "validation_mape_pct": 12.23594317480204
+    },
+    {
+      "params": {
+        "depth": 9,
+        "iterations": 850,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 8
+      },
+      "validation_mape_pct": 12.228774460277375
+    }
+  ],
+  "knn_validation_mape_pct": {
+    "5": 19.719632629495855,
+    "20": 19.00030708766112,
+    "50": 18.935764140788013
+  },
+  "selected_knn_k": 50,
+  "preselected_candidate": "catboost_spatial_tuned",
+  "candidate_configuration": {
+    "params": {
+      "depth": 9,
+      "iterations": 850,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 8
+    },
+    "validation_mape_pct": 12.228774460277375
+  },
+  "holdout": {
+    "median": {
+      "mape_pct": 40.61786159217803,
+      "mae_usd": 216921.78578199053,
+      "rmse_usd": 362823.01741794473,
+      "median_ape_pct": 32.609509546986146,
+      "within_10_pct": 17.061611374407583
+    },
+    "ridge": {
+      "mape_pct": 14.49785458576535,
+      "mae_usd": 81279.93626302076,
+      "rmse_usd": 135848.3653362775,
+      "median_ape_pct": 11.050348752408489,
+      "within_10_pct": 46.003159557661924
+    },
+    "spatial_knn": {
+      "mape_pct": 17.95614247822437,
+      "mae_usd": 96013.88774414654,
+      "rmse_usd": 160520.27235539423,
+      "median_ape_pct": 14.416733857895236,
+      "within_10_pct": 37.44075829383886
+    },
+    "catboost_raw": {
+      "mape_pct": 12.421877076484488,
+      "mae_usd": 67419.67192095361,
+      "rmse_usd": 116948.38488187388,
+      "median_ape_pct": 9.036967775657367,
+      "within_10_pct": 54.02843601895735
+    },
+    "catboost_engineered": {
+      "mape_pct": 12.391326079779343,
+      "mae_usd": 67011.74246389611,
+      "rmse_usd": 114368.9157636826,
+      "median_ape_pct": 9.123436838681043,
+      "within_10_pct": 53.49131121642971
+    },
+    "catboost_spatial": {
+      "mape_pct": 12.276606869651607,
+      "mae_usd": 65597.60946091014,
+      "rmse_usd": 111173.4918661503,
+      "median_ape_pct": 9.063262495140044,
+      "within_10_pct": 54.56556082148499
+    },
+    "catboost_spatial_tuned": {
+      "mape_pct": 12.334218365842402,
+      "mae_usd": 66270.38193080835,
+      "rmse_usd": 118524.83607050622,
+      "median_ape_pct": 8.882904813597758,
+      "within_10_pct": 54.59715639810426
+    }
+  },
+  "fixed_spatial_ablation": {
+    "spatial_minus_engineered_mape_pp": -0.11471921012773509,
+    "property_bootstrap_95_pct_interval_pp": [
+      -0.2899123576857657,
+      0.06397956256452939
+    ],
+    "bootstrap_resamples": 2000
+  },
+  "price_slice_cutoffs_usd": [
+    320000.0,
+    639000.0
+  ],
+  "candidate_feature_importance": {
+    "quality_weighted_area": 20.88691970729881,
+    "geo_price_sqft_20": 12.102243438929758,
+    "lat": 7.831973508025334,
+    "geo_price_sqft_5": 7.5133310948550305,
+    "geo_price_sqft_50": 5.2090160975836906,
+    "sqft_living": 4.878641273727167,
+    "grade": 4.633379503719623,
+    "zipcode": 4.508570343917807,
+    "sqft_living15": 3.990389864814367,
+    "view": 2.28365071784778
+  }
+}

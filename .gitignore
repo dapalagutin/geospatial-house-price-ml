@@ -1,0 +1,11 @@
+.DS_Store
+.ipynb_checkpoints/
+.local/
+.venv/
+__pycache__/
+catboost_info/
+data/
+houses_train.csv
+houses_test.csv
+sample_submission.csv
+submission.csv
